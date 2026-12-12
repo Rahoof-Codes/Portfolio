@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CONFIG } from '../config';
-import { Mail, Copy, Check, Send, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Mail, Copy, Check, Send, Sparkles, ArrowUpRight, Shield } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import confetti from 'canvas-confetti';
 
@@ -65,7 +65,7 @@ export default function Contact() {
           </h2>
 
           <p className="contact-lead-text">
-            Whether you are looking to deploy autonomous multi-agent pipelines, build hardened LLM guardrails, or ship a high-performance full-stack web application, I'm ready to collaborate.
+            Whether you are looking to build an AI full-stack web application, harden LLM guardrails, or collaborate on cybersecurity and multi-agent systems, I'm ready to help.
           </p>
 
           <div className="contact-cards-stack">
@@ -115,6 +115,25 @@ export default function Contact() {
               <div className="connect-card-info">
                 <span className="connect-card-label">LinkedIn Network</span>
                 <span className="connect-card-value">{contact.linkedinName}</span>
+              </div>
+              <div className="connect-card-action">
+                <ArrowUpRight size={18} />
+              </div>
+            </a>
+
+            {/* TryHackMe Card */}
+            <a
+              href={contact.tryhackme}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="connect-card"
+            >
+              <div className="connect-card-icon">
+                <Shield size={20} className="text-emerald" />
+              </div>
+              <div className="connect-card-info">
+                <span className="connect-card-label">TryHackMe Profile</span>
+                <span className="connect-card-value">{contact.tryhackmeId}</span>
               </div>
               <div className="connect-card-action">
                 <ArrowUpRight size={18} />

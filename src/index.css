@@ -1655,12 +1655,35 @@ body.light-mode .tech-badge {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
 }
 
+.filter-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+.filter-pill-btn.active .filter-pill-count {
+  background: rgba(0, 0, 0, 0.25);
+}
+
 .project-thumbnail-box {
   position: relative;
   width: 100%;
   height: 200px;
   overflow: hidden;
   background: #0d111a;
+  cursor: pointer;
 }
 
 .project-thumb-img {
@@ -1791,6 +1814,10 @@ body.dark-mode .project-top-icon-link {
   line-height: 1.6;
   margin-bottom: 18px;
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-tech-badges {

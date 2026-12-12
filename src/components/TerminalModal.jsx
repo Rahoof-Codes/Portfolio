@@ -89,7 +89,8 @@ Stack: ${CONFIG.wip.tech.join(', ')}`,
       newHistory.push({
         text: `Direct Email: ${CONFIG.contact.email}
 GitHub:       ${CONFIG.contact.github}
-LinkedIn:     ${CONFIG.contact.linkedin}`,
+LinkedIn:     ${CONFIG.contact.linkedin}
+TryHackMe:    ${CONFIG.contact.tryhackme} (ID: ${CONFIG.contact.tryhackmeId})`,
         type: "output"
       });
     } else if (cmd === 'theme') {

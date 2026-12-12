@@ -1,6 +1,6 @@
 import React from 'react';
 import { CONFIG } from '../config';
-import { MapPin, GraduationCap, Briefcase, Bot, ArrowUpRight, FileText, CheckCircle2 } from 'lucide-react';
+import { MapPin, GraduationCap, Briefcase, Bot, ArrowUpRight, FileText, ShieldCheck } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function About() {
@@ -75,18 +75,18 @@ export default function About() {
                 <Bot size={18} className="text-cyan" />
               </div>
               <div className="pillar-info">
-                <h5>Multi-Agent Systems</h5>
-                <p>LangGraph cyclical workflows, state management & tool sandboxing</p>
+                <h5>AI Full-Stack Systems</h5>
+                <p>React, Node.js, LangGraph workflows &amp; cloud-native production APIs</p>
               </div>
             </div>
 
             <div className="pillar-item">
               <div className="pillar-icon-wrap">
-                <CheckCircle2 size={18} className="text-emerald" />
+                <ShieldCheck size={18} className="text-emerald" />
               </div>
               <div className="pillar-info">
-                <h5>Production Guardrails</h5>
-                <p>AWS Bedrock content moderation, PII defense & PyRIT red-teaming</p>
+                <h5>Cybersecurity &amp; Guardrails</h5>
+                <p>TryHackMe labs ({CONFIG.contact.tryhackmeId}), AWS Bedrock safety &amp; PyRIT red-teaming</p>
               </div>
             </div>
           </div>
@@ -102,8 +102,12 @@ export default function About() {
               <span>BCA Scholar</span>
             </div>
             <div className="detail-pill">
+              <ShieldCheck size={14} className="text-emerald" />
+              <span>Cybersecurity · THM: {CONFIG.contact.tryhackmeId}</span>
+            </div>
+            <div className="detail-pill">
               <Briefcase size={14} className="text-emerald" />
-              <span>Available for Roles & Freelance</span>
+              <span>Available for Roles &amp; Freelance</span>
             </div>
           </div>
 

@@ -50,16 +50,22 @@ export default function Hero() {
           <div className="hero-telemetry-chips">
             <div className="telemetry-chip">
               <Cpu size={14} className="text-cyan" />
-              <span>Multi-Agent Pipelines</span>
+              <span>AI Full-Stack Systems</span>
             </div>
             <div className="telemetry-chip">
               <ShieldCheck size={14} className="text-emerald" />
-              <span>AWS Bedrock Guardrails</span>
+              <span>Cybersecurity &amp; Guardrails</span>
             </div>
-            <div className="telemetry-chip">
+            <a
+              href={contact.tryhackme}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="telemetry-chip"
+              title="TryHackMe Profile"
+            >
               <Sparkles size={14} className="text-purple" />
-              <span>Full-Stack Architecture</span>
-            </div>
+              <span>THM: {contact.tryhackmeId}</span>
+            </a>
           </div>
 
           {/* Action Buttons */}
@@ -131,7 +137,7 @@ export default function Hero() {
             </div>
             <div className="floating-chip chip-bottom-right">
               <span className="chip-indicator amber" />
-              <span>🔴 PyRIT Red-Teaming</span>
+              <span>🏴‍☠️ THM: {contact.tryhackmeId}</span>
             </div>
           </div>
         </div>

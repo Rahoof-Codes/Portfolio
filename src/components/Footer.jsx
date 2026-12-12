@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CONFIG } from '../config';
-import { Mail, Radio, Clock, ShieldCheck, Heart } from 'lucide-react';
+import { Mail, Radio, Clock, ShieldCheck, Shield } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 export default function Footer() {
@@ -80,6 +80,15 @@ export default function Footer() {
             title="LinkedIn"
           >
             <LinkedinIcon size={18} />
+          </a>
+          <a
+            href={contact.tryhackme}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-social-icon"
+            title={`TryHackMe (${contact.tryhackmeId})`}
+          >
+            <Shield size={18} />
           </a>
           <a
             href={`mailto:${contact.email}`}

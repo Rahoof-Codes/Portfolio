@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { CONFIG } from '../config';
-import { Brain, Globe, Cloud, Wrench, Sparkles, Code2, Layers } from 'lucide-react';
+import { Brain, Globe, Cloud, Wrench, Shield, Code2 } from 'lucide-react';
 
 const iconMap = {
   Brain: Brain,
+  Shield: Shield,
   Globe: Globe,
   Cloud: Cloud,
   Wrench: Wrench,
@@ -15,8 +16,8 @@ export default function Skills() {
 
   const categories = [
     { id: 'all', label: 'All Domains' },
-    { id: 'ai', label: 'AI & LLMs' },
-    { id: 'fullstack', label: 'Full Stack' },
+    { id: 'ai-fullstack', label: 'AI Full Stack' },
+    { id: 'cybersecurity', label: 'Cybersecurity' },
     { id: 'backend', label: 'Backend & Cloud' },
     { id: 'devops', label: 'DevOps & Tools' },
   ];
@@ -37,7 +38,7 @@ export default function Skills() {
       <div className="skills-header">
         <h2 className="section-title">Technical Mastery & Tooling</h2>
         <p className="section-desc">
-          From autonomous agent orchestration to scalable full-stack web platforms and cloud-native backends.
+          From AI full-stack engineering and autonomous agent orchestration to cybersecurity and cloud-native backends.
         </p>
       </div>
 

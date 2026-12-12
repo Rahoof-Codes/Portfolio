@@ -5,24 +5,24 @@
 export const CONFIG = {
   // ---------- Personal Info ----------
   name: "Abdul Rahoof",
-  title: "AI Engineer | Full Stack Developer",
-  tagline: "Building Intelligent Systems, One Agent at a Time.",
+  title: "AI Full Stack Developer | Cybersecurity",
+  tagline: "Building Intelligent, Secure Systems — One Agent at a Time.",
   bio: [
-    "Hi, I'm Abdul Rahoof — a BCA student pivoting from full-stack web development into AI Engineering. I've shipped production React apps, CRM platforms, and POS systems for real clients.",
-    "Now I'm channelling that engineering muscle into autonomous multi-agent pipelines, LLM guardrails, red-teaming, and cloud-native AI infrastructure on AWS. My goal: build AI systems that are not just smart, but safe, observable, and production-ready."
+    "Hi, I'm Abdul Rahoof — a BCA student building at the intersection of AI Full Stack Development and Cybersecurity. I've shipped production React apps, CRM platforms, and POS systems for real clients.",
+    "Now I'm channelling that engineering muscle into autonomous multi-agent pipelines, LLM guardrails, offensive/defensive security on TryHackMe (RootAccess.), and cloud-native AI infrastructure on AWS. My goal: build systems that are smart, hardened, observable, and production-ready."
   ],
-  heroDesc: "I architect production-grade AI systems — multi-agent pipelines, LLM guardrails, and cloud-native infrastructure on AWS. BCA student from Tamil Nadu leveling up every day.",
-  badge: "AI Engineer & Autonomous Systems Builder 🤖",
-  photo: "images/rah.jpg",
+  heroDesc: "I architect intelligent, security-hardened AI full-stack systems — multi-agent pipelines, LLM guardrails, and cloud-native web apps on AWS. BCA student & Cybersecurity practitioner from Tamil Nadu.",
+  badge: "AI Full Stack Developer & Cybersecurity 🛡️",
+  photo: "images/rah.jpg?v=2",
   photo2: "images/rahab.jpg",
   resumePath: "Abdul_Rahoof_Resume.docx",
 
   // ---------- System Telemetry ----------
   telemetry: {
-    status: "Open to AI & Full-Stack Roles",
+    status: "Open to AI Full-Stack & Cybersecurity Roles",
     location: "Tamil Nadu, India",
     timezone: "IST (UTC+05:30)",
-    currentFocus: "LangGraph Multi-Agent Workflows & AWS Bedrock Guardrails",
+    currentFocus: "LangGraph Multi-Agent Workflows, AWS Bedrock Guardrails & TryHackMe",
     experienceYears: "2+",
     projectsShipped: "6+",
     happyClients: "3+",
@@ -33,8 +33,10 @@ export const CONFIG = {
     email: "rahoof.codes@gmail.com",
     github: "https://github.com/Rahoof-Codes",
     linkedin: "https://www.linkedin.com/in/abdul-rahoof-25a1983b6",
+    tryhackme: "https://tryhackme.com/p/RootAccess.",
     githubUsername: "Rahoof-Codes",
     linkedinName: "Abdul Rahoof",
+    tryhackmeId: "RootAccess.",
   },
 
   // ---------- Education ----------
@@ -42,39 +44,39 @@ export const CONFIG = {
     college: "Government Arts and Science College, Oddanchathram",
     degree: "Bachelor of Computer Applications (BCA)",
     status: "Currently Pursuing",
-    focus: "AI Engineering, Full-Stack Architecture & Cloud-Native Production Systems",
+    focus: "AI Full-Stack Development, Cybersecurity & Cloud-Native Production Systems",
     highlights: [
       "Specializing in Autonomous Multi-Agent Systems & Vector Databases",
-      "Building client-grade web applications & production-ready cloud APIs",
-      "Active open-source builder & continuous technical experimenter"
+      "Practicing offensive & defensive security labs on TryHackMe (ID: RootAccess.)",
+      "Building client-grade web applications & production-ready cloud APIs"
     ]
   },
 
   // ---------- Skills & Expertise ----------
   skills: [
     {
-      title: "AI & LLM Engineering",
+      title: "AI Full Stack Development",
       icon: "Brain",
-      category: "ai",
-      tags: ["LangGraph", "LangSmith", "AWS Bedrock", "Guardrails", "PyRIT Red-Teaming", "Vector DBs (pgvector)", "Prompt Engineering"],
+      category: "ai-fullstack",
+      tags: ["LangGraph", "LangSmith", "AWS Bedrock", "React.js", "Node.js", "JavaScript (ES6+)", "Tailwind CSS", "Vector DBs (pgvector)"],
       highlight: true,
       learning: false,
-      level: 90,
+      level: 92,
     },
     {
-      title: "Full Stack & Web Dev",
-      icon: "Globe",
-      category: "fullstack",
-      tags: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "HTML5 / CSS3", "REST APIs", "Responsive UI/UX"],
-      highlight: false,
+      title: "Cybersecurity & Red-Teaming",
+      icon: "Shield",
+      category: "cybersecurity",
+      tags: ["TryHackMe (RootAccess.)", "PyRIT Red-Teaming", "AWS Guardrails", "Web App Security", "OWASP Top 10", "Network Security & CTF"],
+      highlight: true,
       learning: false,
-      level: 94,
+      level: 82,
     },
     {
       title: "Backend, DB & Cloud",
       icon: "Cloud",
       category: "backend",
-      tags: ["Node.js", "Express.js", "PostgreSQL", "Supabase", "AWS (Bedrock, S3, IAM)", "Terraform", "Redis"],
+      tags: ["Express.js", "PostgreSQL", "Supabase", "AWS (Bedrock, S3, IAM)", "Terraform", "Redis", "REST APIs"],
       highlight: false,
       learning: false,
       level: 84,
@@ -268,7 +270,7 @@ export const CONFIG = {
   faq: [
     {
       question: "Who is Abdul Rahoof?",
-      answer: "Abdul Rahoof is an AI Engineer and Full-Stack Developer based in Tamil Nadu, India. He builds production-ready multi-agent systems with LangGraph, Bedrock Guardrails, and cloud-native backends on AWS."
+      answer: "Abdul Rahoof is an AI Full Stack Developer and Cybersecurity practitioner (TryHackMe: RootAccess.) based in Tamil Nadu, India. He builds production-ready AI full-stack applications, multi-agent systems with LangGraph, Bedrock Guardrails, and cloud-native backends on AWS."
     },
     {
       question: "What is his flagship project?",
@@ -276,11 +278,11 @@ export const CONFIG = {
     },
     {
       question: "What are his primary technical skills?",
-      answer: "His core stack covers LangGraph, LangSmith, AWS Bedrock, Python, React.js, Tailwind CSS, Node.js, PostgreSQL/Supabase, Docker, Terraform, and GitHub Actions CI/CD."
+      answer: "His core stack spans AI Full Stack Development (LangGraph, AWS Bedrock, React.js, Node.js, Tailwind CSS, PostgreSQL/Supabase) and Cybersecurity (TryHackMe, PyRIT Red-Teaming, OWASP Top 10, Linux)."
     },
     {
       question: "Is Abdul available for hire or freelancing?",
-      answer: "Yes! Abdul is actively open to AI Engineering and Full-Stack development roles, internships, and freelance projects. Reach him at rahoof.codes@gmail.com."
+      answer: "Yes! Abdul is actively open to AI Full Stack Developer and Cybersecurity roles, internships, and freelance projects. Reach him at rahoof.codes@gmail.com."
     },
     {
       question: "What are his education details?",

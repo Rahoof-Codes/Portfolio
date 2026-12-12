@@ -7,7 +7,7 @@ export default function JarvisChatbot() {
   const [messages, setMessages] = useState([
     {
       sender: 'jarvis',
-      text: "Greetings! I am J.A.R.V.I.S, Abdul's AI Assistant. Ask me anything about his multi-agent systems, full-stack projects, or freelance availability.",
+      text: "Greetings! I am J.A.R.V.I.S, Abdul's AI Assistant. Ask me anything about his AI full-stack systems, cybersecurity work, projects, or freelance availability.",
     },
   ]);
   const [input, setInput] = useState('');
@@ -32,7 +32,10 @@ export default function JarvisChatbot() {
     const q = queryText.toLowerCase();
 
     if (q.includes('who') || q.includes('abdul') || q.includes('rahoof')) {
-      return "Abdul Rahoof is an AI Engineer and Full-Stack Developer currently pursuing his BCA in Tamil Nadu, India. He builds production-grade multi-agent LLM systems with LangGraph, Bedrock Guardrails, and cloud-native backends on AWS.";
+      return "Abdul Rahoof is an AI Full Stack Developer and Cybersecurity practitioner (TryHackMe: RootAccess.) currently pursuing his BCA in Tamil Nadu, India. He builds production-grade multi-agent LLM systems with LangGraph, Bedrock Guardrails, and cloud-native backends on AWS.";
+    }
+    if (q.includes('cyber') || q.includes('security') || q.includes('tryhackme') || q.includes('thm') || q.includes('rootaccess')) {
+      return "Abdul practices offensive and defensive cybersecurity on TryHackMe under the ID 'RootAccess.' (tryhackme.com/p/RootAccess.), alongside LLM red-teaming with PyRIT and AWS Bedrock Guardrails.";
     }
     if (q.includes('flagship') || q.includes('upcoming') || q.includes('research') || q.includes('wip') || q.includes('agent')) {
       return "His flagship project is the 'Multi-Agent AI Research Platform' — an autonomous 4-agent LangGraph workflow (Search → Summarize → Write → Verify) equipped with AWS Bedrock Guardrails, a 3-tier memory system (Redis STM + pgvector LTM), and PyRIT red-teaming.";
@@ -47,10 +50,10 @@ export default function JarvisChatbot() {
       return "He built a self-hosted offline J.A.R.V.I.S running Gemma 4 (4B parameters) with Faster-Whisper for STT and Piper TTS for zero-cloud latency under 800ms!";
     }
     if (q.includes('skill') || q.includes('tech') || q.includes('stack') || q.includes('language')) {
-      return "Abdul's core stack spans: LangGraph, LangSmith, AWS Bedrock, Python, React.js, Tailwind CSS, Node.js, PostgreSQL/Supabase, Docker, Terraform, and GitHub Actions CI/CD.";
+      return "Abdul's core stack spans AI Full Stack Development (LangGraph, AWS Bedrock, React.js, Node.js, Tailwind CSS, PostgreSQL/Supabase) and Cybersecurity (TryHackMe, PyRIT Red-Teaming, OWASP Top 10, Docker, Linux).";
     }
     if (q.includes('hire') || q.includes('freelance') || q.includes('work') || q.includes('contact') || q.includes('available')) {
-      return "Yes! Abdul is actively looking for AI Engineering and Full-Stack development roles, internships, and freelance projects. You can email him directly at rahoof.codes@gmail.com or use the contact form.";
+      return "Yes! Abdul is actively looking for AI Full Stack Developer and Cybersecurity roles, internships, and freelance projects. You can email him directly at rahoof.codes@gmail.com or use the contact form.";
     }
     if (q.includes('resume') || q.includes('cv')) {
       return "You can download Abdul's updated resume using the 'Resume' button in the Hero or About section of this page!";

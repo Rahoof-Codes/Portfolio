@@ -1,6 +1,6 @@
-# 🌐 Abdul Rahoof — Dynamic AI Engineer & Full Stack Portfolio
+# 🌐 Abdul Rahoof — AI Full Stack & Cybersecurity Portfolio
 
-> AI Engineer & Full Stack Developer | Autonomous Multi-Agent Architectures · AWS Bedrock Guardrails · BCA Scholar · Tamil Nadu, India
+> AI Full Stack Developer & Cybersecurity · TryHackMe: RootAccess. · Autonomous Multi-Agent Architectures · AWS Bedrock Guardrails · BCA Scholar · Tamil Nadu, India
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-Visit-00f0ff?style=for-the-badge&logo=vercel&logoColor=black)](https://rahoof-codes.github.io/Portfolio)
 [![GitHub](https://img.shields.io/badge/GitHub-Rahoof--Codes-a855f7?style=for-the-badge&logo=github)](https://github.com/Rahoof-Codes)

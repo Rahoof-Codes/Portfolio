@@ -11,11 +11,11 @@ export default function Projects() {
   const [activeModalProject, setActiveModalProject] = useState(null);
 
   const filterCategories = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'ai', label: 'AI & ML' },
-    { id: 'fullstack', label: 'Full Stack' },
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'tools', label: 'Tools & POS' },
+    { id: 'all', label: 'All Projects', count: projects.length },
+    { id: 'ai', label: 'AI & ML', count: projects.filter((p) => p.category === 'ai').length },
+    { id: 'fullstack', label: 'Full Stack', count: projects.filter((p) => p.category === 'fullstack').length },
+    { id: 'frontend', label: 'Frontend', count: projects.filter((p) => p.category === 'frontend').length },
+    { id: 'tools', label: 'Tools & POS', count: projects.filter((p) => p.category === 'tools').length },
   ];
 
   const filteredProjects = projects.filter((proj) => {
@@ -57,6 +57,7 @@ export default function Projects() {
               onClick={() => setFilter(cat.id)}
             >
               <span>{cat.label}</span>
+              <span className="filter-pill-count">{cat.count}</span>
             </button>
           ))}
         </div>
@@ -92,7 +93,19 @@ export default function Projects() {
             style={{ animationDelay: `${index * 0.12}s` }}
           >
             {/* Thumbnail Header */}
-            <div className="project-thumbnail-box">
+            <div
+              className="project-thumbnail-box"
+              onClick={() => setActiveModalProject(proj)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveModalProject(proj);
+                }
+              }}
+              aria-label={`View ${proj.title} architecture details`}
+            >
               <img
                 src={proj.image}
                 alt={proj.title}
