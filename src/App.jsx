@@ -463,11 +463,11 @@ const JARVIS_QA = [
   },
   {
     question: "What is his biggest upcoming project?",
-    answer: "That would be me, J.A.R.V.I.S! A self-hosted, offline AI assistant running Gemma 4 (4B parameters) locally for speech capture and text-to-speech, completely private and secure."
+    answer: "Abdul's upcoming flagship is the Multi-Agent AI Research Platform — an autonomous 4-agent LangGraph pipeline featuring AWS Bedrock Guardrails, 3-tier memory (Redis + pgvector), and PyRIT red-teaming."
   },
   {
     question: "Show me his top project.",
-    answer: "His featured project is 'ClientOS — CRM', a full-stack Client Management System built with React, Supabase, and Tailwind CSS 4, supporting role-based access, invoices, and payment tracking."
+    answer: "His featured project is 'ClientOS — Enterprise CRM', a full-stack Client Management System built with React, Supabase, and Tailwind CSS 4.0, plus completed projects like J.A.R.V.I.S (Private Voice AI) and Solo Levelling — Fitness Quest System."
   }
 ];
 
@@ -506,12 +506,14 @@ const JarvisChatbot = () => {
         reply = "Yes, Abdul is open to freelancing, internships, and collaborations! You can contact him directly at rahoof.codes@gmail.com.";
       } else if (query.includes('skills') || query.includes('know') || query.includes('languages') || query.includes('tech')) {
         reply = "Abdul's core skills span AI Full Stack Development (React, Next.js, Node.js, AI/LLM APIs, PostgreSQL) and Cybersecurity (TryHackMe, Web Security, Linux, Networking).";
+      } else if (query.includes('solo') || query.includes('leveling') || query.includes('levelling') || query.includes('fitness')) {
+        reply = "Abdul built the 'Solo Levelling — Fitness Quest System', a gamified workout app where daily quests (push-ups, sit-ups, squats, running) level up your Hunter stats and rank!";
       } else if (query.includes('project') || query.includes('built') || query.includes('work')) {
-        reply = "Abdul has built ClientOS (CRM), LexDesk (advocate suite), AI Chatbots, Tea Hub POS Billing, and Modern-Mart Textile. Check them out in the Projects section!";
+        reply = "Abdul has built ClientOS (Enterprise CRM), J.A.R.V.I.S (Completed Private Voice AI), Solo Levelling (Fitness Quest System), Tea Hub POS Billing, Modern-Mart Textile, and Empire Construction!";
       } else if (query.includes('study') || query.includes('college') || query.includes('bca') || query.includes('education')) {
         reply = "Abdul is pursuing a Bachelor of Computer Applications (BCA) at Government Arts and Science College in Oddanchathram, Tamil Nadu.";
       } else if (query.includes('jarvis')) {
-        reply = "I'm named after J.A.R.V.I.S (Abdul's upcoming voice-controlled local AI assistant project), running Gemma 4 offline on CPU/GPU!";
+        reply = "J.A.R.V.I.S is Abdul's completed self-hosted offline AI assistant running Gemma 4 (4B) locally with Faster-Whisper & Piper TTS, with zero cloud dependency!";
       }
 
       setMessages(prev => [...prev, { sender: 'jarvis', text: reply }]);
@@ -724,32 +726,39 @@ function getProjectMeta(proj) {
   const desc = proj.desc.toLowerCase();
   const techStr = proj.tech.join(' ').toLowerCase();
 
-  const isFullStack =
-    techStr.includes('supabase') ||
-    techStr.includes('node.js') ||
-    techStr.includes('next.js') ||
-    techStr.includes('firebase') ||
-    techStr.includes('postgresql');
-  const isAI =
-    title.includes('ai') ||
-    desc.includes('ai-') ||
-    desc.includes('gpt') ||
-    techStr.includes('gpt');
-  const isTool =
-    title.includes('billing') ||
-    title.includes('pos') ||
-    title.includes('crm') ||
-    title.includes('system') ||
-    techStr.includes('localstorage');
-  const isFrontend = !isFullStack && !isTool;
+  const isFullStack = proj.category
+    ? proj.category === 'fullstack'
+    : techStr.includes('supabase') ||
+      techStr.includes('node.js') ||
+      techStr.includes('next.js') ||
+      techStr.includes('firebase') ||
+      techStr.includes('postgresql');
+  const isAI = proj.category
+    ? proj.category === 'ai'
+    : title.includes('ai') ||
+      title.includes('j.a.r.v.i.s') ||
+      desc.includes('gemma') ||
+      techStr.includes('ollama');
+  const isTool = proj.category
+    ? proj.category === 'tools'
+    : title.includes('billing') ||
+      title.includes('pos') ||
+      title.includes('crm') ||
+      title.includes('system') ||
+      techStr.includes('localstorage');
+  const isFrontend = proj.category
+    ? proj.category === 'frontend'
+    : !isFullStack && !isTool && !isAI;
 
-  let badge = 'Web App';
-  if (isAI && isFullStack) badge = 'AI • Full Stack';
-  else if (isAI) badge = 'AI Project';
-  else if (isFullStack && isTool) badge = 'Full Stack • SaaS';
-  else if (isFullStack) badge = 'Full Stack';
-  else if (isTool) badge = 'POS & Tools';
-  else if (isFrontend) badge = 'Frontend UI';
+  let badge = proj.categoryLabel || 'Web App';
+  if (!proj.categoryLabel) {
+    if (isAI && isFullStack) badge = 'AI • Full Stack';
+    else if (isAI) badge = 'AI Project';
+    else if (isFullStack && isTool) badge = 'Full Stack • SaaS';
+    else if (isFullStack) badge = 'Full Stack';
+    else if (isTool) badge = 'POS & Tools';
+    else if (isFrontend) badge = 'Frontend UI';
+  }
 
   let domain = '';
   if (proj.live) {
@@ -757,6 +766,12 @@ function getProjectMeta(proj) {
       domain = new URL(proj.live).hostname.replace(/^www\./, '');
     } catch {
       domain = proj.live;
+    }
+  } else if (proj.code) {
+    try {
+      domain = new URL(proj.code).pathname.replace(/^\//, '');
+    } catch {
+      domain = '';
     }
   }
 
@@ -792,6 +807,9 @@ function ProjectCardBody({ proj, meta, featured, onInspect }) {
           <span className={`project-num${featured ? ' featured' : ''}`}>
             {featured ? '★ Featured' : `#${proj.num}`}
           </span>
+          {proj.completed && (
+            <span className="project-completed-pill">✓ Completed</span>
+          )}
           {proj.live && (
             <span className="project-status">
               <span className="project-status-dot" aria-hidden="true" />
@@ -816,7 +834,7 @@ function ProjectCardBody({ proj, meta, featured, onInspect }) {
       <div className="project-ctas">
         {proj.live && (
           <a href={proj.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-            Live Demo
+            {proj.liveLabel || 'Live Demo'}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M7 17L17 7" /><path d="M7 7h10v10" />
             </svg>
@@ -964,6 +982,9 @@ function ProjectModal({ proj, onClose }) {
           <div className="project-modal-badges">
             <span className="project-num">Project {proj.num}</span>
             <span className="project-category-pill">{meta.badge}</span>
+            {proj.completed && (
+              <span className="project-completed-pill">✓ Completed</span>
+            )}
             {proj.live && (
               <span className="project-status">
                 <span className="project-status-dot" aria-hidden="true" /> Live
@@ -977,6 +998,17 @@ function ProjectModal({ proj, onClose }) {
           </h3>
           <p className="project-modal-desc">{proj.desc}</p>
 
+          {proj.highlights && proj.highlights.length > 0 && (
+            <div className="project-modal-highlights">
+              <div className="project-modal-tech-label">Key Highlights</div>
+              <ul className="project-modal-highlights-list">
+                {proj.highlights.map((h, idx) => (
+                  <li key={idx}>{h}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="project-modal-tech-label">Tech Stack</div>
           <div className="tech-stack project-modal-tech">
             {proj.tech.map(t => <span key={t} className="tech-tag">{t}</span>)}
@@ -985,7 +1017,7 @@ function ProjectModal({ proj, onClose }) {
           <div className="project-modal-actions">
             {proj.live && (
               <a href={proj.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                Open Live Demo ↗
+                {proj.liveLabel || 'Open Live Demo'} ↗
               </a>
             )}
             {proj.code && (
@@ -1056,7 +1088,7 @@ function Projects() {
         </div>
         <div className="projects-telemetry-pill">
           <span className="project-status-dot" aria-hidden="true" />
-          <span><strong>{projects.length}</strong> Live Deployments</span>
+          <span><strong>{projects.length}</strong> Shipped Projects</span>
         </div>
       </div>
 
@@ -1283,7 +1315,7 @@ function UpcomingProjects() {
 
         {/* BG image */}
         <div className="ujc-bg">
-          <img src="images/jarvis.jpg" alt="JARVIS AI" className="ujc-bg-img" />
+          <img src={wip.image || "images/ai-research-platform.jpg"} alt={wip.name} className="ujc-bg-img" />
           <div className="ujc-overlay" />
           <div className="ujc-scanlines" />
           <div className="ujc-glow-orb" />
@@ -1326,7 +1358,7 @@ function UpcomingProjects() {
                 <div className="ujc-bar" style={{ width: `${wip.progress}%` }} />
               </div>
               <div className="ujc-steps">
-                {['Architecture', 'Local LLM', 'Voice I/O', 'Mobile App', 'Cloud Deploy'].map((s, idx) => (
+                {(wip.steps || ['Architecture', 'Guardrails', '3-Tier Memory', 'Red-Teaming', 'Cloud Deploy']).map((s, idx) => (
                   <div key={s} className={`ujc-step${idx * 20 < wip.progress ? ' done' : ''}`}>
                     <div className="ujc-step-dot" />
                     <span>{s}</span>
