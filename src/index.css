@@ -1909,8 +1909,8 @@ footer p strong { color: rgba(255,255,255,0.5); }
   font-size: 0.72rem; font-weight: 600;
 }
 .ujc-name {
-  font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.5rem);
-  font-weight: 700; letter-spacing: -3px; line-height: 1;
+  font-family: var(--font-display); font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 700; letter-spacing: -1.5px; line-height: 1.08;
   background: linear-gradient(135deg, #fff 40%, var(--cyan) 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   filter: drop-shadow(0 0 30px var(--cyan-glow)); margin-bottom: 14px;
@@ -2200,59 +2200,138 @@ body.light-mode .jarvis-chat-window {
   .project-card-featured .project-title { font-size: 1.3rem; }
 }
 
+@media (hover: none) {
+  .project-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .contact-card:hover {
+    transform: none;
+  }
+}
+
 @media (max-width: 860px) {
-  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+  .hero { padding: 104px 1.4rem 72px; overflow-x: hidden; }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 36px; }
   .hero-left { order: -1; margin: 0 auto; }
-  .hero-right { margin: 0 auto; }
+  .hero-right { margin: 0 auto; width: 100%; }
   .hero-desc { margin-left: auto; margin-right: auto; }
-  .hero-role, .hero-btns { justify-content: center; }
+  .hero-role { justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 0.98rem; }
+  .hero-btns { justify-content: center; }
   .badge { margin-left: auto; margin-right: auto; }
-  .hero-stats-row { margin: 14px auto 0; }
-  .about-grid { grid-template-columns: 1fr; }
-  .about-photo-col { order: -1; display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
-  .about-body { margin: 0 auto; }
-  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-stats-row { margin: 16px auto 0; }
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .about-photo-col { order: -1; display: flex; flex-direction: column; align-items: center; margin-bottom: 12px; }
+  .about-body { margin: 0 auto 14px; }
+  .about-detail-grid { justify-content: center; }
+  .about-btns { justify-content: center; }
+  .contact-inner { grid-template-columns: 1fr; gap: 36px; }
   .navbar { padding: 0 1.2rem; }
   .nav-links a { padding: 6px 10px; font-size: 0.72rem; }
   .nav-cta { padding: 8px 14px; font-size: 0.72rem; }
 }
 
 @media (max-width: 600px) {
-  .section { padding: 80px 1.2rem; }
-  .contact-section { padding: 80px 1.2rem; }
-  .about-section, .edu-section { padding: 80px 0; }
-  .about-section .about-grid { padding: 0 1.2rem; }
-  .project-grid { grid-template-columns: 1fr; }
-  .projects-toolbar { padding: 12px; }
+  .section { padding: 68px 1rem; }
+  .contact-section { padding: 68px 1rem; }
+  .about-section, .edu-section { padding: 68px 0; }
+  .about-section .about-grid,
+  .edu-section .section-eyebrow,
+  .edu-section .section-title { padding-left: 1rem; padding-right: 1rem; }
+  .edu-card { margin-left: 1rem; margin-right: 1rem; flex-direction: column; padding: 22px 18px; gap: 16px; }
+  .section-title { font-size: clamp(1.75rem, 7vw, 2.2rem); margin-bottom: 24px; }
+
+  /* Hero mobile polish */
+  .hero { padding: 92px 1rem 56px; }
+  .name-first, .name-last { font-size: clamp(2.25rem, 11vw, 2.9rem); }
+  .hero-name { letter-spacing: -1.5px; }
+  .hero-role { font-size: 0.9rem; }
+  .role-bar { width: 24px; }
+  .hero-desc { font-size: 0.94rem; line-height: 1.7; margin-bottom: 24px; }
+  .hero-btns { width: 100%; gap: 10px; }
+  .hero-btns .btn { flex: 1 1 auto; justify-content: center; min-height: 42px; padding: 10px 16px; }
+  .hero-stats-row { max-width: 100%; width: 100%; }
+  .hero-stat-item { padding: 12px 6px; }
+
+  /* Avatar frame mobile fit (zero horizontal overflow) */
+  .avatar-frame { width: 228px; height: 276px; }
+  .avatar-orbit-1 { inset: -10px; }
+  .avatar-orbit-2 { inset: -22px; }
+  .avatar-orbit-3 { inset: -34px; }
+  .avatar-frame .chip { padding: 5px 10px; font-size: 0.66rem; }
+  .chip-1, .chip-3 { left: -12px; }
+  .chip-2 { right: -12px; }
+
+  /* Nav mobile */
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-cta { display: none; }
+
+  /* About mobile */
+  .about-photo-wrap { width: 236px; height: 276px; }
+  .about-dot-grid { top: -14px; right: -14px; width: 90px; height: 90px; }
+  .about-photo-accent { inset: 10px -10px -10px 10px; }
+  .about-stat-row { width: 100%; max-width: 320px; }
+  .about-stat { padding: 14px 8px; }
+  .stat-n { font-size: 1.35rem; }
+  .detail-pill { padding: 6px 13px; font-size: 0.76rem; }
+  .about-btns .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Skills mobile */
+  .skills-grid { grid-template-columns: 1fr; gap: 16px; }
+  .skill-card { padding: 22px 18px; }
+
+  /* Projects mobile */
+  .projects-top-header { align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+  .projects-subtitle { font-size: 0.9rem; }
+  .projects-telemetry-pill { padding: 6px 13px; font-size: 0.7rem; }
+  .projects-toolbar { padding: 12px; gap: 12px; }
+  .projects-filter-pills { gap: 6px; }
+  .filter-pill { padding: 6px 10px; font-size: 0.68rem; gap: 6px; }
+  .filter-pill-count { min-width: 18px; height: 18px; font-size: 0.64rem; }
   .projects-search-box { max-width: 100%; }
+  .projects-meta-bar { margin-bottom: 18px; }
+  .project-grid { grid-template-columns: 1fr; gap: 18px; }
+  .project-banner-wrap { height: 185px; }
+  .project-card-featured .project-banner-wrap { height: 195px !important; }
+  .project-card-featured .project-content { padding: 18px 16px 16px; }
+  .project-card-featured .project-title { font-size: 1.22rem; }
   .project-card-header,
   .project-title,
   .project-desc,
   .tech-stack,
-  .project-ctas { padding-left: 18px; padding-right: 18px; }
-  .project-modal-body { padding: 20px; }
-  .skills-grid { grid-template-columns: 1fr; }
-  .name-first, .name-last { font-size: 2.8rem; }
-  .hero-name { letter-spacing: -2px; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
-  .nav-cta { display: none; }
-  .edu-card { flex-direction: column; padding: 24px; }
+  .project-ctas { padding-left: 16px; padding-right: 16px; }
+  .project-ctas { padding-top: 12px; padding-bottom: 12px; gap: 8px; }
+  .project-modal-backdrop { padding: 12px; }
+  .project-modal-dialog { max-height: 92dvh; }
+  .project-modal-media { max-height: 210px; }
+  .project-modal-body { padding: 18px 16px 20px; }
+  .project-modal-title { font-size: 1.3rem; }
+
+  /* Upcoming mobile */
+  .upcoming-jarvis-card { border-radius: 14px; }
+  .ujc-content { padding: 28px 16px; gap: 26px; }
+  .ujc-name { font-size: clamp(1.85rem, 8vw, 2.5rem); letter-spacing: -1px; line-height: 1.1; }
+  .ujc-tagline { font-size: 0.86rem; }
+  .ujc-desc { font-size: 0.88rem; margin-bottom: 20px; }
+  .ujc-btn { width: 100%; justify-content: center; padding: 12px 18px; }
+  .ujc-glass-card { padding: 16px; }
+  .ujc-steps { gap: 2px; }
+  .ujc-step { font-size: 0.52rem; }
+  .ujc-features { grid-template-columns: 1fr; }
+
+  /* Contact & Footer mobile */
+  .contact-card { padding: 15px 14px; gap: 12px; }
+  .contact-card-value { font-size: 0.86rem; word-break: break-word; }
+  .contact-btn { width: 100%; justify-content: center; }
+  footer { padding: 34px 1rem 88px; }
   .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 14px; }
   .footer-made-with { justify-content: center; }
   .scroll-hint { display: none; }
-  .avatar-frame { width: 260px; height: 320px; }
-  .avatar-orbit-1 { inset: -14px; }
-  .avatar-orbit-2 { inset: -30px; }
-  .avatar-orbit-3 { inset: -46px; }
-  .chip-1, .chip-3 { left: -30px; }
-  .chip-2 { right: -30px; }
-  .about-photo-wrap { width: 260px; height: 300px; }
-  .ujc-content { padding: 40px 20px; }
-  .ujc-features { grid-template-columns: 1fr; }
-  .ujc-name { letter-spacing: -2px; }
-  .upcoming-jarvis-card { border-radius: 14px; }
-  .jarvis-chatbot { bottom: 20px; right: 20px; }
+
+  /* Floating widgets mobile */
+  .jarvis-chatbot { bottom: 16px; right: 16px; }
   .jarvis-toggle { width: 48px; height: 48px; font-size: 1.1rem; }
   .jarvis-chat-window {
     position: fixed; bottom: 0; right: 0; left: 0; top: 0;
@@ -2268,5 +2347,5 @@ body.light-mode .jarvis-chat-window {
   .jarvis-chip { flex-shrink: 0; }
   .jarvis-chat-input-area { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
   .jarvis-close-btn { font-size: 1.4rem; padding: 8px; }
-  .scroll-to-top-wrap { bottom: 20px; left: 20px; }
+  .scroll-to-top-wrap { bottom: 16px; left: 16px; }
 }

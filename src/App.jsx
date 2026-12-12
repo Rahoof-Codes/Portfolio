@@ -378,7 +378,7 @@ function Hero() {
               <span className="hero-stat-label">Happy Clients</span>
             </div>
             <div className="hero-stat-item">
-              <span className="hero-stat-num">2yr</span>
+              <span className="hero-stat-num">3yr</span>
               <span className="hero-stat-label">Learning</span>
             </div>
           </div>
@@ -439,8 +439,8 @@ function About() {
             <div className="about-dot-grid" aria-hidden="true" />
           </div>
           <div className="about-stat-row about-stat-floating">
-            <StatCounter value={2} label={"Years<br />Learning"} active={visible} />
-            <StatCounter value={5} label={"Projects<br />Built"} active={visible} />
+            <StatCounter value={3} label={"Years<br />Learning"} active={visible} />
+            <StatCounter value={6} label={"Projects<br />Built"} active={visible} />
             <StatCounter value={3} label={"Happy<br />Clients"} active={visible} />
           </div>
         </div>
