@@ -13,8 +13,8 @@ export const CONFIG = {
   ],
   heroDesc: "I architect intelligent, security-hardened AI full-stack systems — multi-agent pipelines, LLM guardrails, and cloud-native web apps on AWS. BCA student & Cybersecurity practitioner from Tamil Nadu.",
   badge: "AI Full Stack Developer & Cybersecurity 🛡️",
-  photo: "images/rah.jpg?v=3",
-  photo2: "images/rahab.jpg?v=2",
+  photo: "images/rahoof.jpg",
+  photo2: "images/about.jpg",
   resumePath: "Abdul_Rahoof_Resume.docx",
 
   // ---------- System Telemetry ----------
